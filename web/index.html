@@ -963,6 +963,118 @@ body{background:#f3f6f8}
   #kasir.active .product-tiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 }
 
+
+/* SeaMart reference POS layout */
+@media(min-width:1001px){
+ html,body{height:100%;min-height:100%;overflow:hidden}
+ body:has(#kasir.active){height:100dvh;min-height:100dvh;overflow:hidden}
+ body:has(#kasir.active)>.layout{height:calc(100dvh - 68px);min-height:0}
+ body:has(#kasir.active)>.layout>main{height:100%;min-height:0;max-width:none;width:100%;padding:10px 14px;overflow:hidden}
+ #kasir.active{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ #kasir.active>.heading{flex:0 0 auto;margin:0 0 8px}
+ #kasir.active>.cashier-layout{display:grid!important;grid-template-columns:minmax(0,1.62fr) minmax(500px,1fr)!important;gap:12px!important;flex:1 1 auto;height:100%;min-height:0;overflow:hidden}
+ #kasir.active>.cashier-layout>div:first-child{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+ #kasir.active .cashier-toolbar{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin:0 0 10px}
+ #kasir.active .cashier-toolbar #scan{height:46px;min-width:100px;font-size:15px}
+ #kasir.active #cashierCategorySelect{width:190px;min-width:150px;height:46px;border:1px solid #d7e3dc;border-radius:10px;background:#fff;padding:0 12px;font-weight:700}
+ #kasir.active .cashier-view-toggle{display:flex;gap:3px;padding:3px;border:1px solid #dbe6df;border-radius:10px;background:#f5f8f6}
+ #kasir.active .cashier-view-toggle button{height:38px;min-width:42px;border:0;border-radius:7px;background:transparent;color:#365447;font-size:21px}
+ #kasir.active .cashier-view-toggle button.active{background:#078b49;color:#fff}
+ #kasir.active #addCart{height:44px;min-height:44px;padding:0 15px}
+ #kasir.active .cashier-products-area{display:flex;flex:1 1 auto;min-width:0;min-height:0;overflow:hidden}
+ #kasir.active .cashier-category-panel{display:none!important}
+ #kasir.active .cashier-product-panel{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:0;border:0;background:transparent}
+ #kasir.active #productTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(145px,1fr);align-content:start;gap:9px;flex:1 1 auto;min-height:0;overflow:auto;padding:2px 4px 8px}
+ #kasir.active #productTiles .product-tile{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:145px;height:100%;max-height:190px;padding:9px;border:1px solid #b9d9c9;border-radius:12px;background:#fff;box-shadow:0 1px 3px #123d2410}
+ #kasir.active .product-main{display:grid;grid-template-columns:minmax(58px,34%) minmax(0,1fr);gap:8px;align-items:center;min-width:0;min-height:0;cursor:pointer}
+ #kasir.active .product-thumb{display:flex;align-items:center;justify-content:center;width:100%;height:82px;min-width:0;border-radius:8px;background:#f5f8f6;overflow:hidden;color:#087a48;font-size:34px}
+ #kasir.active .product-thumb img{width:100%;height:100%;object-fit:contain}
+ #kasir.active .product-info{display:flex;flex-direction:column;min-width:0;gap:4px}
+ #kasir.active .product-info strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em;font-size:clamp(12px,1vw,15px);line-height:1.25}
+ #kasir.active .product-code{display:none}
+ #kasir.active .product-info .price{display:block;margin:0;color:#182a20;font-size:13px;white-space:normal}
+ #kasir.active .product-info .price b{color:#07843c;font-size:15px}
+ #kasir.active .stock-label{font-size:12px;color:#35483e}
+ #kasir.active .tile-qty{display:grid;grid-template-columns:42px minmax(20px,1fr) 42px;align-items:center;gap:7px;margin-top:7px}
+ #kasir.active .tile-qty button{height:31px;min-height:31px;width:100%;padding:0;border:1px solid #cbd8d0;border-radius:8px;background:#f2f5f3;color:#17251d;font-size:22px;font-weight:800}
+ #kasir.active .tile-qty button:last-child{background:#07964a;border-color:#07964a;color:#fff}
+ #kasir.active .tile-qty button:disabled{opacity:.5}
+ #kasir.active .tile-qty b{text-align:center;font-size:15px}
+ #kasir.active #productTiles.list-view{grid-template-columns:1fr;grid-auto-rows:auto}
+ #kasir.active #productTiles.list-view .product-tile{min-height:88px;max-height:100px;display:grid;grid-template-columns:minmax(0,1fr) 115px;align-items:center}
+ #kasir.active #productTiles.list-view .product-main{grid-template-columns:70px minmax(0,1fr)}
+ #kasir.active #productTiles.list-view .product-thumb{height:65px}
+ #kasir.active #productTiles.list-view .tile-qty{margin:0}
+ #kasir.active .cashier-pagination{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-height:44px;padding:6px 2px 0}
+ #kasir.active .cashier-pagination button{min-width:36px;height:36px;border:1px solid #d5e0d9;border-radius:8px;background:#fff;color:#273b30;font-weight:700}
+ #kasir.active .cashier-pagination button.active{background:#078b49;border-color:#078b49;color:#fff}
+ #kasir.active .cashier-pagination button:disabled{opacity:.4}
+ #kasir.active .cashier-pagination .page-caption{margin-left:auto;color:#66766d;font-size:12px;white-space:nowrap}
+ #kasir.active .page-dots{padding:0 3px}
+ #kasir.active .cashier-bill{display:flex!important;flex-direction:column;width:100%;height:100%;max-height:100%;min-width:0;min-height:0;overflow:hidden;padding:10px!important;border:1px solid #dce5df;border-radius:14px;background:#fff}
+ #kasir.active .bill-head{flex:0 0 auto;min-height:42px;padding:4px 6px 10px;border-bottom:1px solid #e7ede9}
+ #kasir.active #cartList{flex:1 1 auto;min-height:90px;max-height:none;overflow:auto;padding:8px 0}
+ #kasir.active .payment-summary{display:flex;flex-direction:column;gap:6px;flex:0 0 auto;margin-top:5px}
+ #kasir.active .payment-row{min-height:38px;border:0;border-radius:0;background:transparent}
+ #kasir.active .payment-row>strong,#kasir.active .payment-row>label{padding:5px 8px;font-size:14px}
+ #kasir.active .payment-row.total-row{padding-top:8px;border-top:1px solid #e8eee9}
+ #kasir.active .payment-row.total-row>strong:last-child{font-size:25px}
+ #kasir.active .payment-row input{min-height:36px;height:36px;font-size:15px;border:1px solid #dce5df;border-radius:8px}
+ #kasir.active .discount-entry{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:8px}
+ #kasir.active .discount-label{margin:0;font-size:13px}
+ #kasir.active .discount-controls{display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px}
+ #kasir.active .discount-mode{display:flex;border:1px solid #d6e2da;border-radius:8px;padding:2px}
+ #kasir.active .discount-mode button{flex:1;border:0;border-radius:6px;background:#fff;font-weight:700}
+ #kasir.active .discount-mode button.active{background:#07964a;color:#fff}
+ #kasir.active #discount{height:36px;min-height:36px;margin:0!important;width:100%;border:1px solid #d6e2da;border-radius:8px;text-align:right;padding:5px 10px}
+ #kasir.active .quick-cash{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
+ #kasir.active .quick-cash button{height:42px;min-width:0;padding:4px;border:1px solid #a9d9bf;border-radius:9px;background:#d9f5e4;color:#173c29;font-weight:800;font-size:clamp(11px,.95vw,14px)}
+ #kasir.active .qty-summary{margin:5px 0}
+ #kasir.active .permanent-keypad{display:none!important}
+ #kasir.active .payment-methods{display:none!important}
+ #kasir.active .cashier-actions{display:grid!important;grid-template-columns:1fr 1fr 1.5fr;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #e7ede9}
+ #kasir.active .cashier-actions button{min-height:58px;font-size:13px}
+ #kasir.active .cashier-actions #checkout{min-height:58px;background:#078b49;border-radius:10px;font-size:20px}
+}
+@media(min-width:1001px) and (max-width:1250px){
+ #kasir.active>.cashier-layout{grid-template-columns:minmax(0,1.5fr) minmax(420px,1fr)!important}
+ #kasir.active #productTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #kasir.active #cashierCategorySelect{width:150px}
+}
+@media(max-width:1000px){
+ #kasir.active .cashier-toolbar{display:flex;flex-wrap:wrap;gap:7px}
+ #kasir.active #scan{flex:1 1 100%;min-width:0}
+ #kasir.active #cashierCategorySelect{flex:1 1 55%;min-width:0;height:42px}
+ #kasir.active .cashier-view-toggle{display:flex}
+ #kasir.active .cashier-category-panel{display:none!important}
+ #kasir.active .cashier-product-panel{display:flex;flex-direction:column;min-height:0}
+ #kasir.active #productTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #kasir.active .product-tile{min-height:145px;padding:8px}
+ #kasir.active .product-main{display:grid;grid-template-columns:64px minmax(0,1fr);gap:7px}
+ #kasir.active .product-thumb{height:70px}
+ #kasir.active .product-info strong{font-size:13px}
+ #kasir.active .product-info .price{font-size:12px}
+ #kasir.active .product-info .price b{font-size:13px}
+ #kasir.active .tile-qty{display:grid;grid-template-columns:36px 1fr 36px;gap:5px}
+ #kasir.active .tile-qty button{height:32px;min-height:32px}
+ #kasir.active .cashier-pagination{display:flex;flex-wrap:wrap;gap:5px;padding:8px 0}
+ #kasir.active .cashier-pagination .page-caption{flex:1 1 100%;margin:2px 0}
+ #kasir.active .quick-cash{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ #kasir.active .quick-cash button{min-width:0;padding:5px 2px;font-size:11px}
+}
+@media(max-width:700px){
+ #kasir.active .cashier-layout{display:flex!important;flex-direction:column!important}
+ #kasir.active .cashier-layout>div:first-child{order:1;min-height:45vh}
+ #kasir.active .cashier-bill{order:2;max-height:none!important;overflow:visible!important}
+ #kasir.active .cashier-product-panel{overflow:visible!important}
+ #kasir.active #productTiles{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible}
+ #kasir.active .cashier-pagination button{min-width:30px;height:32px}
+ #kasir.active .discount-entry{grid-template-columns:65px minmax(0,1fr)}
+ #kasir.active .discount-controls{grid-template-columns:82px minmax(0,1fr)}
+ #kasir.active .cashier-actions{grid-template-columns:1fr 1fr!important}
+ #kasir.active .cashier-actions #checkout{grid-column:1/-1;order:-1}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-client.js"></script></head>
 <body>
 <div id="loginScreen" class="login-screen"><form class="login-card" id="loginForm"><div class="login-brand"><img class="logo" src="./seamart-logo.jpg" alt="Logo SeaMart"><div><h1>SeaMart POS</h1><div class="sub">Silakan masuk untuk melanjutkan</div></div></div><label>Email<input id="loginUsername" type="email" autocomplete="username" placeholder="Email akun SeaMart" required></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
@@ -1001,11 +1113,11 @@ body{background:#f3f6f8}
 <div class="notice">Ini masih pratinjau antarmuka. Data saat ini tersimpan di browser perangkat ini saja, belum tersinkron ke database online.</div>
 <div class="cards"><div class="card"><div class="metric-label">Total penjualan hari ini</div><div class="metric" id="sales">Rp0</div></div><div class="card"><div class="metric-label">Transaksi</div><div class="metric" id="count">0</div></div><div class="card"><div class="metric-label">Jumlah barang</div><div class="metric" id="items">0</div></div><div class="card"><div class="metric-label">Stok menipis</div><div class="metric" id="low">0</div></div></div>
 <div class="panel"><h2>Aktivitas terbaru</h2><div class="empty">Belum ada transaksi. Mulai dari menu Kasir.</div></div></section>
-<section id="kasir" class="view active"><div class="heading"><div><h1>Kasir</h1><div class="sub">Pilih produk atau scan barcode • tampilan kasir modern</div></div><span class="tag" id="cashierCount">0 produk</span></div><div class="cashier-layout"><div><div class="toolbar"><input id="scan" placeholder="Cari nama / barcode / kode barang..." style="flex:1"><button class="primary" id="addCart">Cari</button></div><div class="cashier-products-area"><div class="cashier-category-panel"><h3>Kategori</h3><div id="categoryChips" class="chips"></div></div><div class="cashier-product-panel"><div id="productTiles" class="product-tiles"><div class="empty">Belum ada data barang</div></div></div></div></div><div class="cashier-bill panel"><div class="bill-head"><div><h2>Pesanan</h2><span class="sub" id="cartQty">0 item</span></div><button class="btn secondary" id="clearCart">Kosongkan</button></div><div id="cartList" class="empty">Keranjang masih kosong</div><div class="payment-summary">
+<section id="kasir" class="view active"><div class="heading"><div><h1>Kasir</h1><div class="sub">Pilih produk atau scan barcode • tampilan kasir modern</div></div><span class="tag" id="cashierCount">0 produk</span></div><div class="cashier-layout"><div><div class="toolbar cashier-toolbar"><input id="scan" placeholder="Cari kode, barcode atau nama barang..." style="flex:1"><select id="cashierCategorySelect" aria-label="Filter kategori"><option value="Semua">Semua Produk</option></select><div class="cashier-view-toggle"><button type="button" class="active" data-cashier-view="grid" aria-label="Tampilan grid">▦</button><button type="button" data-cashier-view="list" aria-label="Tampilan daftar">☷</button></div><button class="primary" id="addCart">Cari</button></div><div class="cashier-products-area"><div class="cashier-category-panel"><h3>Kategori</h3><div id="categoryChips" class="chips"></div></div><div class="cashier-product-panel"><div id="productTiles" class="product-tiles"><div class="empty">Belum ada data barang</div></div><div id="cashierPagination" class="cashier-pagination"></div></div></div></div><div class="cashier-bill panel"><div class="bill-head"><div><h2>Pesanan</h2><span class="sub" id="cartQty">0 item</span></div><button class="btn secondary" id="clearCart">Kosongkan</button></div><div id="cartList" class="empty">Keranjang masih kosong</div><div class="payment-summary">
   <div class="payment-row total-row"><strong>Total</strong><strong id="total">Rp0</strong><span id="subtotal" hidden>Rp0</span></div>
   <div class="payment-row paid-row"><label for="paid">Uang diterima</label><input id="paid" type="number" min="0" step="any" placeholder="Masukkan nominal"></div>
   <div class="payment-row change-row"><strong>Kembalian</strong><input id="change" type="text" value="Rp0" readonly></div>
-  <label class="sub discount-label" for="discount">Diskon (Rp)</label><input id="discount" type="number" min="0" value="0" placeholder="Masukkan diskon">
+  <div class="discount-entry"><label class="sub discount-label" for="discount">Diskon</label><div class="discount-controls"><div class="discount-mode"><button type="button" class="active" data-discount-mode="Rp">Rp</button><button type="button" data-discount-mode="%">%</button></div><input id="discount" type="number" min="0" value="0" placeholder="0"></div></div><div class="quick-cash"><button type="button" data-quick-cash="5000">5.000</button><button type="button" data-quick-cash="10000">10.000</button><button type="button" data-quick-cash="20000">20.000</button><button type="button" data-quick-cash="50000">50.000</button><button type="button" data-quick-cash="100000">100.000</button></div>
 </div>
 <div class="qty-summary">
   <strong class="item-count">🛒 Total item barang : <b id="distinctCartCount">0</b></strong>
@@ -1090,6 +1202,7 @@ async function loadErgoMaster(){
  }catch(err){console.error('Gagal memuat master barang ERGO:',err);const box=$('productTiles');if(box&&products.length===0)box.innerHTML='<div class="empty">Master barang gagal dimuat: '+String(err.message||err).replace(/[<>&]/g,'')+'<br><button class="primary" type="button" onclick="loadErgoMaster()" style="margin-top:12px">Coba muat ulang barang</button></div>';}
 }
 
+let discountMode='Rp',cashierPage=1,cashierPageSize=16,cashierViewMode='grid';
 let products=safeLoad('sm_products'),sales=safeLoad('sm_sales'),cashEntries=safeLoad('sm_cash_entries'),cashbook=safeLoad('sm_cashbook'),cashbookOpening={cash:0,bank:0,...(()=>{try{return JSON.parse(localStorage.getItem('sm_cashbook_opening')||'{}')||{}}catch(e){console.warn('Saldo awal kas/bank lokal rusak, memakai nol sementara',e);return {}}})()},cart=[],activeCategory='Semua';
 Object.defineProperty(window,'products',{configurable:true,get:()=>products,set:value=>{products=value;}});
 // Start master loading immediately after product state is initialized, before optional forms can fail.
@@ -1097,7 +1210,31 @@ loadErgoMaster();if(!cashEntries.length&&sales.length){cashEntries=sales.map(t=>
 $('today').textContent=new Date().toLocaleDateString('id-ID',{dateStyle:'full'});
 function persist(){localStorage.setItem('sm_products',JSON.stringify(products));render();if(window.seamartScheduleProductSync)window.seamartScheduleProductSync()}
 function renderCategorySummary(){if(!$('categoryRows'))return;let groups={};products.forEach(p=>{let name=String(p.cat||'Umum').trim()||'Umum';groups[name]=(groups[name]||0)+1});let rows=Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],'id'));$('categoryRows').innerHTML=rows.map(([name,count],i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(name)+'</td><td class="num">'+count.toLocaleString('id-ID')+'</td></tr>').join('')||'<tr><td colspan="3" class="empty">Belum ada kelompok barang</td></tr>'}function render(){let q=($('search')?.value||'').toLowerCase();$('productRows').innerHTML=products.map((p,i)=>({p,i})).filter(({p})=>{let f=$('productStatusFilter')?.value||'Aktif';return (f==='Semua'||(f==='Aktif'&&p.active!==false)||(f==='Nonaktif'&&p.active===false))&&(p.name+' '+p.barcode+' '+p.code).toLowerCase().includes(q)}).map(({p,i})=>'<tr data-product-row="'+i+'"><td>'+esc(p.name)+'</td><td>'+esc(p.code)+'</td><td>'+esc(p.barcode)+'</td><td class="num">'+rupiah(p.price)+'</td><td class="num">'+p.stock+'</td><td>'+esc(p.cat)+'</td><td><span class="tag">'+(p.active===false?'Nonaktif':'Aktif')+'</span> <button class="btn secondary" data-toggle-active="'+i+'">'+(p.active===false?'Aktifkan':'Nonaktifkan')+'</button></td><td><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn secondary" data-stock-dec="'+i+'">−</button><button class="primary" data-stock-inc="'+i+'">+</button></div></td></tr>').join('')||'<tr><td colspan="7" class="empty">Belum ada barang</td></tr>';$('items').textContent=products.length;$('low').textContent=products.filter(p=>p.stock<=5).length;renderCart();renderCashier();renderCategorySummary();renderReport()}
-function renderCashier(){if(!$('productTiles'))return;let activeProducts=products.filter(p=>p.active!==false),q=$('scan').value.trim().toLowerCase(),defaultCats=['Air Mineral','Minuman','Makanan','Makanan Ringan','Mie Instan','Es Krim','Frozen Food','Snack','Sembako','Perlengkapan Rumah','Rokok','Umum'],productCats=[...new Set(activeProducts.map(p=>String(p.cat||'Umum').trim()).filter(Boolean))],cats=['Semua',...defaultCats,...productCats.filter(c=>!defaultCats.some(d=>d.toLocaleLowerCase('id-ID')===c.toLocaleLowerCase('id-ID')))];if(!cats.includes(activeCategory))activeCategory='Semua';$('cashierCount').textContent=activeProducts.length.toLocaleString('id-ID')+' produk aktif';$('categoryChips').innerHTML=cats.map(c=>'<button class="chip '+(activeCategory===c?'active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('');let shown=activeProducts.filter(p=>(activeCategory==='Semua'||(p.cat||'Umum')===activeCategory)&&(!q||[p.name,p.barcode,p.code].some(v=>String(v??'').trim().toLowerCase().includes(q))));$('productTiles').innerHTML=shown.map(p=>'<div class="product-tile" role="button" tabindex="0" aria-label="Tambah '+esc(p.name)+' ke keranjang" onclick="window.seamartQty('+products.indexOf(p)+',1)" onkeydown="if(event.key===String.fromCharCode(13)||event.key===String.fromCharCode(32)){event.preventDefault();window.seamartQty('+products.indexOf(p)+',1)}"><span><strong>'+esc(p.name)+'</strong><br><small>'+esc(p.code||p.barcode||'')+'</small></span><span class="price">'+rupiah(p.price)+' <small>• stok '+p.stock+'</small></span><div class="tile-qty"><span class="qty-label">Jumlah</span><button type="button" aria-label="Kurangi '+esc(p.name)+'" onclick="event.stopPropagation();window.seamartQty('+products.indexOf(p)+',-1)" '+(!((cart.find(c=>c.code===p.code&&c.barcode===p.barcode)||{}).qty)?'disabled':'')+'>−</button><b>'+((cart.find(c=>c.code===p.code&&c.barcode===p.barcode)||{}).qty||0)+'</b><button type="button" aria-label="Tambah '+esc(p.name)+'" onclick="event.stopPropagation();window.seamartQty('+products.indexOf(p)+',1)" >+</button></div></div>').join('')||'<div class="empty">Produk tidak ditemukan. Impor CSV melalui menu Data Barang.</div>'}
+function renderCashier(){
+ if(!$('productTiles'))return;
+ let activeProducts=products.filter(p=>p.active!==false),q=$('scan').value.trim().toLowerCase();
+ let defaultCats=['Air Mineral','Minuman','Makanan','Makanan Ringan','Mie Instan','Es Krim','Frozen Food','Snack','Sembako','Perlengkapan Rumah','Rokok','Umum'];
+ let productCats=[...new Set(activeProducts.map(p=>String(p.cat||'Umum').trim()).filter(Boolean))];
+ let cats=['Semua',...defaultCats,...productCats.filter(x=>!defaultCats.some(d=>d.toLocaleLowerCase('id-ID')===x.toLocaleLowerCase('id-ID')))];
+ if(!cats.includes(activeCategory))activeCategory='Semua';
+ $('cashierCount').textContent=activeProducts.length.toLocaleString('id-ID')+' produk aktif';
+ $('categoryChips').innerHTML=cats.map(x=>'<button class="chip '+(activeCategory===x?'active':'')+'" data-cat="'+esc(x)+'">'+esc(x)+'</button>').join('');
+ const categorySelect=$('cashierCategorySelect');
+ if(categorySelect){const current=activeCategory;categorySelect.innerHTML=cats.map(x=>'<option value="'+esc(x)+'">'+(x==='Semua'?'Semua Produk':esc(x))+'</option>').join('');categorySelect.value=current;}
+ let shown=activeProducts.filter(p=>(activeCategory==='Semua'||(p.cat||'Umum')===activeCategory)&&(!q||[p.name,p.barcode,p.code].some(v=>String(v??'').trim().toLowerCase().includes(q))));
+ const pageCount=Math.max(1,Math.ceil(shown.length/cashierPageSize));
+ cashierPage=Math.min(Math.max(1,cashierPage),pageCount);
+ const first=(cashierPage-1)*cashierPageSize,visible=shown.slice(first,first+cashierPageSize);
+ $('productTiles').classList.toggle('list-view',cashierViewMode==='list');
+ $('productTiles').innerHTML=visible.map(p=>{
+  const index=products.indexOf(p),inCart=cart.find(x=>x.code===p.code&&x.barcode===p.barcode),qty=inCart?.qty||0;
+  const image=p.image||p.photo||p.imageUrl||p.image_url||p.foto||'';
+  const thumb=image?'<img src="'+esc(image)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span>🛍</span>';
+  return '<div class="product-tile" role="group" aria-label="'+esc(p.name)+'"><div class="product-main" role="button" tabindex="0" aria-label="Tambah '+esc(p.name)+' ke keranjang" onclick="window.seamartQty('+index+',1)" onkeydown="if(event.key===String.fromCharCode(13)||event.key===String.fromCharCode(32)){event.preventDefault();window.seamartQty('+index+',1)}"><div class="product-thumb">'+thumb+'</div><div class="product-info"><strong>'+esc(p.name)+'</strong><small class="product-code">'+esc(p.code||p.barcode||'')+'</small><span class="price">Harga: <b>'+rupiah(p.price)+'</b></span><span class="stock-label">Stok: <b>'+Number(p.stock||0).toLocaleString('id-ID')+'</b></span></div></div><div class="tile-qty"><button type="button" aria-label="Kurangi '+esc(p.name)+'" onclick="event.stopPropagation();window.seamartQty('+index+',-1)" '+(!qty?'disabled':'')+'>−</button><b>'+qty+'</b><button type="button" aria-label="Tambah '+esc(p.name)+'" onclick="event.stopPropagation();window.seamartQty('+index+',1)">+</button></div></div>';
+ }).join('')||'<div class="empty">Produk tidak ditemukan. Impor CSV melalui menu Data Barang.</div>';
+ const pager=$('cashierPagination');
+ if(pager){let nums=[];for(let n=1;n<=pageCount;n++){if(n===1||n===pageCount||Math.abs(n-cashierPage)<=2)nums.push(n);else if(nums[nums.length-1]!=='…')nums.push('…');}pager.innerHTML='<button type="button" data-cashier-page="'+Math.max(1,cashierPage-1)+'" '+(cashierPage===1?'disabled':'')+'>‹</button>'+nums.map(n=>n==='…'?'<span class="page-dots">…</span>':'<button type="button" data-cashier-page="'+n+'" class="'+(n===cashierPage?'active':'')+'">'+n+'</button>').join('')+'<button type="button" data-cashier-page="'+Math.min(pageCount,cashierPage+1)+'" '+(cashierPage===pageCount?'disabled':'')+'>›</button><span class="page-caption">Menampilkan '+(shown.length?first+1:0)+'–'+Math.min(first+cashierPageSize,shown.length)+' dari '+shown.length+' produk</span>';}
+}
 function addProductToCart(p){if(!p)return;let c=cart.find(x=>x.code===p.code&&x.barcode===p.barcode);if(c)c.qty++;else cart.push({...p,qty:1});renderCart()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));if(b.dataset.view==='kasbank')renderCashbook();if(b.dataset.view==='laporan')renderReport()});
@@ -1110,7 +1247,7 @@ const categoryToggle=$('toggleCategories');if(categoryToggle){categoryToggle.onc
 $('categoryChips').onclick=e=>{let b=e.target.closest('[data-cat]');if(b){activeCategory=b.dataset.cat;renderCashier()}};
 $('scan').oninput=()=>{if($('scan').value.trim())activeCategory='Semua';renderCashier()};
 $('clearCart').onclick=()=>{cart=[];renderCart()};
-function renderCart(){$('cartList').innerHTML=cart.length?'<div class="cart-table-head"><span>No</span><span>Nama Barang</span><span>Harga</span><span>Qty</span><span>Total</span><span>Aksi</span></div>'+cart.map((p,i)=>'<div class="cart-row"><span class="cart-no">'+(i+1)+'</span><span class="cart-name"><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||p.barcode||'')+'</small></span><span class="cart-price">'+rupiah(p.price)+'</span><span class="qty-tools"><button type="button" data-dec="'+i+'" aria-label="Kurangi">−</button><b>'+p.qty+'</b><button type="button" data-inc="'+i+'" aria-label="Tambah">+</button></span><strong class="cart-subtotal">'+rupiah(p.price*p.qty)+'</strong><button type="button" class="cart-remove" data-remove="'+i+'" aria-label="Hapus '+esc(p.name)+'" title="Hapus barang">🗑</button></div>').join(''):'<div class="empty">Keranjang masih kosong</div>';$('cartList').classList.toggle('empty',!cart.length);$('cartList').classList.toggle('cart-filled',!!cart.length);$('cartQty').textContent=cart.reduce((s,p)=>s+p.qty,0)+' item';const keySelect=$('keypadCartItem');if(keySelect){const old=keySelect.value;keySelect.innerHTML='<option value="">Pilih barang</option>'+cart.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+' (Qty '+p.qty+')</option>').join('');if(cart[Number(old)])keySelect.value=old;else if(cart.length)keySelect.value='0';}const distinct=$('distinctCartCount');if(distinct)distinct.textContent=String(cart.length);const qi=$('qtyQuick');if(qi&&cart.length)qi.value=String(cart[Number(keySelect?.value)||0]?.qty||1);const subtotal=cart.reduce((s,p)=>s+p.price*p.qty,0);$('subtotal').textContent=rupiah(subtotal);const discount=Math.min(subtotal,Math.max(0,Number($('discount')?.value||0)));const total=Math.max(0,subtotal-discount);$('total').textContent=rupiah(total);const paid=$('payment')?.value==='Tunai'?Number($('paid')?.value||0):total;if($('change'))$('change').value=rupiah(Math.max(0,paid-total));renderCashier()}
+function renderCart(){$('cartList').innerHTML=cart.length?'<div class="cart-table-head"><span>No</span><span>Nama Barang</span><span>Harga</span><span>Qty</span><span>Total</span><span>Aksi</span></div>'+cart.map((p,i)=>'<div class="cart-row"><span class="cart-no">'+(i+1)+'</span><span class="cart-name"><strong>'+esc(p.name)+'</strong><small>'+esc(p.code||p.barcode||'')+'</small></span><span class="cart-price">'+rupiah(p.price)+'</span><span class="qty-tools"><button type="button" data-dec="'+i+'" aria-label="Kurangi">−</button><b>'+p.qty+'</b><button type="button" data-inc="'+i+'" aria-label="Tambah">+</button></span><strong class="cart-subtotal">'+rupiah(p.price*p.qty)+'</strong><button type="button" class="cart-remove" data-remove="'+i+'" aria-label="Hapus '+esc(p.name)+'" title="Hapus barang">🗑</button></div>').join(''):'<div class="empty">Keranjang masih kosong</div>';$('cartList').classList.toggle('empty',!cart.length);$('cartList').classList.toggle('cart-filled',!!cart.length);$('cartQty').textContent=cart.reduce((s,p)=>s+p.qty,0)+' item';const keySelect=$('keypadCartItem');if(keySelect){const old=keySelect.value;keySelect.innerHTML='<option value="">Pilih barang</option>'+cart.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+' (Qty '+p.qty+')</option>').join('');if(cart[Number(old)])keySelect.value=old;else if(cart.length)keySelect.value='0';}const distinct=$('distinctCartCount');if(distinct)distinct.textContent=String(cart.length);const qi=$('qtyQuick');if(qi&&cart.length)qi.value=String(cart[Number(keySelect?.value)||0]?.qty||1);const subtotal=cart.reduce((s,p)=>s+p.price*p.qty,0);$('subtotal').textContent=rupiah(subtotal);const discountInput=Math.max(0,Number($('discount')?.value||0));const discount=discountMode==='%'?Math.min(subtotal,subtotal*discountInput/100):Math.min(subtotal,discountInput);const total=Math.max(0,subtotal-discount);$('total').textContent=rupiah(total);const paid=$('payment')?.value==='Tunai'?Number($('paid')?.value||0):total;if($('change'))$('change').value=rupiah(Math.max(0,paid-total));renderCashier()}
 $('cartList').onclick=e=>{const d=e.target.closest('[data-dec]'),u=e.target.closest('[data-inc]'),r=e.target.closest('[data-remove]');if(r){cart.splice(Number(r.dataset.remove),1);renderCart();return}if(d){const i=Number(d.dataset.dec);if(cart[i]){cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}return}if(u){const i=Number(u.dataset.inc);if(cart[i]){cart[i].qty++;renderCart()}}};
 let keypadBuffer='0';
 function updateKeypadDisplay(){const el=$('keypadDisplay');if(el)el.value=keypadBuffer||'0';const mode=$('keypadMode')?.value||'paid';const label=$('keypadModeLabel');if(label)label.textContent=mode==='qty'?'Jumlah barang':'Nominal pembayaran';const apply=$('keypadApply');if(apply)apply.textContent=mode==='qty'?'Terapkan jumlah':'Terapkan nominal';}
@@ -1262,4 +1399,18 @@ if(syncNowButton){
     }
   });
 }
+
+document.addEventListener('change',e=>{
+ if(e.target&&e.target.id==='cashierCategorySelect'){activeCategory=e.target.value||'Semua';cashierPage=1;renderCashier();}
+});
+document.addEventListener('click',e=>{
+ const page=e.target.closest('[data-cashier-page]');
+ if(page&&!page.disabled){cashierPage=Number(page.dataset.cashierPage)||1;renderCashier();return;}
+ const view=e.target.closest('[data-cashier-view]');
+ if(view){cashierViewMode=view.dataset.cashierView;document.querySelectorAll('[data-cashier-view]').forEach(b=>b.classList.toggle('active',b===view));renderCashier();return;}
+ const quick=e.target.closest('[data-quick-cash]');
+ if(quick){const method=$('payment');if(method)method.value='Tunai';document.querySelectorAll('.payment-choice').forEach(b=>b.classList.toggle('active',b.dataset.payment==='Tunai'));$('paid').value=String(Number(quick.dataset.quickCash));renderCart();return;}
+ const discount=e.target.closest('[data-discount-mode]');
+ if(discount){discountMode=discount.dataset.discountMode;document.querySelectorAll('[data-discount-mode]').forEach(b=>b.classList.toggle('active',b===discount));$('discount').placeholder=discountMode==='%'?'0':'0';renderCart();}
+});
 </script></body></html>
