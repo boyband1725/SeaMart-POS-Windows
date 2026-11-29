@@ -931,6 +931,38 @@ body{background:#f3f6f8}
   }
 }
 
+
+/* DESKTOP FIT PATCH — SeaMart POS */
+@media screen and (min-width: 901px){
+  html,body{min-height:100%;height:100%;overflow:hidden}
+  body:has(#kasir.active){min-height:100dvh;height:100dvh;overflow:hidden}
+  body:has(#kasir.active)>.layout{height:calc(100dvh - 68px);min-height:0}
+  body:has(#kasir.active)>.layout>main{height:100%;min-height:0;max-width:none;width:100%;padding:12px 18px;overflow:hidden}
+  #kasir.active{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  #kasir.active>.heading{flex:0 0 auto;margin:0 0 10px}
+  #kasir.active>.cashier-layout{flex:1 1 auto;min-height:0;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px, min(34vw,470px));gap:16px;align-items:stretch;overflow:hidden}
+  #kasir.active>.cashier-layout>div:first-child{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+  #kasir.active .toolbar{flex:0 0 auto;margin-bottom:10px}
+  #kasir.active .cashier-products-area{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+  #kasir.active .cashier-category-panel{flex:0 0 auto;min-width:0;max-width:100%;overflow:hidden}
+  #kasir.active #categoryChips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden}
+  #kasir.active .cashier-product-panel{flex:1 1 auto;min-width:0;min-height:0;overflow:auto;padding:12px}
+  #kasir.active .product-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));align-content:start;gap:14px;max-height:none;overflow:visible}
+  #kasir.active .product-tile{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:190px;height:auto;padding:16px;border:1px solid #dce7e0;border-radius:14px;background:#fff;box-shadow:0 2px 8px #173b2910;cursor:pointer}
+  #kasir.active .product-tile strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:3.6em;font-size:15px;line-height:1.3}
+  #kasir.active .product-tile .price{display:block;margin:10px 0 12px;color:#087a48;font-size:19px;font-weight:900;white-space:normal}
+  #kasir.active .product-tile .price small{display:block;margin-top:5px;color:#64746b;font-size:13px;font-weight:700}
+  #kasir.active .product-tile .tile-qty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #edf1ee}
+  #kasir.active .product-tile .tile-qty button{width:38px;height:36px;min-width:38px;border:0;border-radius:9px;background:#087a48;color:#fff;font-size:23px;font-weight:900;cursor:pointer}
+  #kasir.active .product-tile .tile-qty button:disabled{background:#e9efeb;color:#a4b0a8;cursor:not-allowed}
+  #kasir.active .product-tile .tile-qty b{min-width:28px;text-align:center;font-size:16px}
+  #kasir.active .cashier-bill{width:100%;min-width:0;min-height:0;height:100%;max-height:100%;overflow:auto;position:static}
+}
+@media screen and (min-width:901px) and (max-width:1200px){
+  #kasir.active>.cashier-layout{grid-template-columns:minmax(0,1fr) minmax(330px,36vw)}
+  #kasir.active .product-tiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-client.js"></script></head>
 <body>
 <div id="loginScreen" class="login-screen"><form class="login-card" id="loginForm"><div class="login-brand"><img class="logo" src="./seamart-logo.jpg" alt="Logo SeaMart"><div><h1>SeaMart POS</h1><div class="sub">Silakan masuk untuk melanjutkan</div></div></div><label>Email<input id="loginUsername" type="email" autocomplete="username" placeholder="Email akun SeaMart" required></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
