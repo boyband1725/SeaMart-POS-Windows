@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087a48"><title>SeaMart POS Web</title>
+<meta name="theme-color" content="#1264a3"><title>SeaMart POS Web</title>
 <style>
 :root{--green:#087a48;--deep:#075b38;--pale:#eaf7ef;--bg:#f4f7f5;--ink:#17251d;--muted:#708078;--line:#e4ebe6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,Arial,sans-serif}
@@ -1269,6 +1269,33 @@ body{background:#f3f6f8}
   #kasir.active #productTiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   #kasir.active .cashier-toolbar{grid-template-columns:minmax(160px,1fr) 150px 88px auto!important}
 }
+
+
+/* RESTORE BLUE-WHITE LOTE MART THEME */
+:root{--green:#1264a3;--deep:#0b4f86;--pale:#e8f3fc;--bg:#f2f6fb;--ink:#183247;--muted:#6d8191;--line:#dce7f0}
+body{background:#f2f6fb!important;color:#183247}
+.app-header{background:linear-gradient(100deg,#064b83,#0879bd 58%,#064b83)!important;color:#fff!important;box-shadow:0 2px 9px #06385c2b!important}
+.app-header .top-nav button{color:#eaf6ff!important}
+.app-header .top-nav button.active,.app-header .top-nav button:hover{background:#1687ca!important;color:#fff!important}
+.app-header .brand b,.app-header .brand{color:#fff!important}
+.app-header .brand small{color:#d9efff!important}
+button.primary,.btn:not(.secondary),#addCart,#checkout{background:#1264a3!important;color:#fff!important}
+.btn.secondary{background:#e8f3fc!important;color:#0b4f86!important;border:1px solid #c9dfef!important}
+.card,.panel,.product-tile,.cashier-bill{border-color:#dce7f0!important}
+.card{background:#fff!important;box-shadow:0 3px 14px #164b7610!important}
+.metric,.metric-label{color:#183247}
+.product-tile .price,.bill-total strong,.tile-qty b{color:#1264a3!important}
+.product-tile:hover{border-color:#1687ca!important;box-shadow:0 4px 14px #1264a31c!important}
+.tile-qty button{background:#e8f3fc!important;border-color:#bdd7eb!important;color:#0b4f86!important}
+.tile-qty button:last-child{background:#1264a3!important;border-color:#1264a3!important;color:#fff!important}
+.chip.active,.cashier-pagination button.active,.cashier-view-toggle button.active{background:#1264a3!important;border-color:#1264a3!important;color:#fff!important}
+.cashier-bill .bill-head,.cashier-category-panel h3{background:#1264a3!important;color:#fff!important}
+.payment-row.total-row{background:#1264a3!important;color:#fff!important}
+.cashier-actions #checkout{background:#1264a3!important}
+.login-screen{background:linear-gradient(145deg,#e8f3fc,#f7fbff)!important}
+.login-brand h1{color:#0b4f86!important}
+input:focus,select:focus{outline-color:#b9d8ef!important;border-color:#1264a3!important}
+@media(max-width:700px){.app-header{background:linear-gradient(100deg,#064b83,#0879bd 58%,#064b83)!important}}
 
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-client.js"></script></head>
 <body>
