@@ -42,3 +42,15 @@ Kirim hanya dua nilai tersebut di chat ini agar saya bisa sambungkan antarmuka w
 - Struktur ini menyiapkan toko, anggota (owner/kasir), kategori, barang, transaksi, detail transaksi, mutasi stok, dan kas masuk/keluar.
 - Fungsi checkout menyimpan transaksi dan mengurangi stok dalam satu transaksi database.
 - Login dan sinkronisasi belum aktif di tampilan web sampai konfigurasi project Supabase disambungkan.
+
+## 6. Aktifkan Login dengan Google
+1. Di Supabase, buka **Authentication → Sign In / Providers → Google**, lalu aktifkan Google.
+2. Buat OAuth Client ID bertipe **Web application** di Google Cloud Console.
+3. Pada Google Cloud, masukkan URL callback Supabase yang ditampilkan di pengaturan provider, biasanya `https://<PROJECT-REF>.supabase.co/auth/v1/callback`, ke **Authorized redirect URIs**.
+4. Salin **Client ID** dan **Client Secret** dari Google Cloud ke pengaturan provider Google di Supabase, lalu simpan.
+5. Di Supabase, buka **Authentication → URL Configuration**. Tambahkan URL aplikasi SeaMart ke **Redirect URLs**:
+   - `https://seamartstore.id/*`
+   - `https://boyband1725.github.io/SeaMart-POS-Windows/*`
+6. Pastikan akun Google yang digunakan sudah memiliki keanggotaan toko pada tabel `public.store_members`. Login Google tidak otomatis memberi hak Admin/Kasir. Jika UID Google berbeda dari UID anggota lama, Admin harus mengaitkan UID yang benar ke toko dan role yang sesuai.
+
+Jangan pernah memasukkan Google Client Secret atau Supabase secret/service-role key ke file HTML/JavaScript publik.
