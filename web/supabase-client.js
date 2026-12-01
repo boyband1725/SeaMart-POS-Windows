@@ -53,8 +53,8 @@
     });
   }
   if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',()=>{initRecovery();installForgotPassword();});
-  }else{initRecovery();installForgotPassword();}
+    document.addEventListener('DOMContentLoaded',()=>{initRecovery();installForgotPassword();initGoogleOAuthCallback();});
+  }else{initRecovery();installForgotPassword();initGoogleOAuthCallback();}
 
 
   async function loadProducts(){
