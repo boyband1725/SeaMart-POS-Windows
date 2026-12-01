@@ -99,6 +99,41 @@
     const result=await sb.from('products').upsert(rows,{onConflict:'store_id,code'});
     if(result.error) throw result.error;
   }
+  window.seamartCloudGoogleLogin=async function(){
+    const sb=db();
+    const result=await sb.auth.signInWithOAuth({
+      provider:'google',
+      options:{redirectTo:location.origin+location.pathname,queryParams:{access_type:'offline',prompt:'select_account'}}
+    });
+    if(result.error) throw result.error;
+    return true;
+  };
+  window.seamartCloudGoogleSession=async function(user){
+    const sb=db();
+    const current=user||((await sb.auth.getUser()).data||{}).user;
+    if(!current) throw new Error('Sesi Google tidak ditemukan. Silakan login kembali.');
+    const member=await sb.from('store_members').select('store_id,role').eq('user_id',current.id).limit(1).maybeSingle();
+    if(member.error||!member.data) throw new Error(member.error?.message||'Email Google berhasil diverifikasi, tetapi akun ini belum terdaftar sebagai anggota toko SeaMart. Hubungkan User UID Google ke tabel store_members.');
+    storeId=member.data.store_id;
+    await loadProducts();
+    return {email:current.email||'Google',role:member.data.role==='owner'?'Admin':'Kasir'};
+  };
+  function initGoogleOAuthCallback(){
+    try{
+      db().auth.onAuthStateChange((event,session)=>{
+        if(event!=='SIGNED_IN'||!session||session.user?.app_metadata?.provider!=='google')return;
+        setTimeout(async()=>{
+          try{
+            const user=await window.seamartCloudGoogleSession(session.user);
+            window.dispatchEvent(new CustomEvent('seamart:google-login-success',{detail:user}));
+          }catch(error){
+            console.error('SeaMart Google login:',error);
+            window.dispatchEvent(new CustomEvent('seamart:google-login-error',{detail:{message:error.message||'Akun Google belum terhubung ke toko SeaMart.'}}));
+          }
+        },0);
+      });
+    }catch(error){console.warn('SeaMart Google OAuth init:',error);}
+  }
   window.seamartCloudLogin=async function(email,password){
     const sb=db();
     const auth=await sb.auth.signInWithPassword({email,password});
