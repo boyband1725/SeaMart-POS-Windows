@@ -146,6 +146,20 @@
     await loadProducts();
     return {email,role};
   };
+  window.seamartCreateStaff=async function(payload){
+    const sb=db();
+    const session=await sb.auth.getSession();
+    if(session.error) throw session.error;
+    if(!session.data.session) throw new Error('Sesi login berakhir. Silakan login ulang sebagai Admin.');
+    const result=await sb.functions.invoke('admin-create-user',{body:{name:payload.name,email:payload.email,password:payload.password,role:payload.role}});
+    if(result.error){
+      let message=result.error.message||'Gagal membuat akun pengguna.';
+      try{const body=result.error.context&&await result.error.context.json();if(body&&body.error)message=body.error;}catch(_e){}
+      throw new Error(message);
+    }
+    if(!result.data||!result.data.success) throw new Error(result.data?.error||'Server tidak mengonfirmasi pembuatan akun.');
+    return result.data;
+  };
   window.seamartCloudSignOut=async function(){ if(client) await client.auth.signOut(); storeId=null; };
   window.seamartCloudSyncProducts=async function(){
     if(!storeId||syncing)return;
