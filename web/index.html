@@ -1078,7 +1078,24 @@ window.addEventListener('seamart:google-login-error',function(e){
 <div class="panel" style="margin-top:14px"><h2>Rincian Transaksi Harian</h2><div style="overflow:auto"><table><thead><tr><th>Metode</th><th class="num">Transaksi</th><th class="num">Total</th></tr></thead><tbody id="closingMethodRows"><tr><td colspan="3" class="empty">Belum ada data</td></tr></tbody></table></div></div>
 <div class="panel" style="margin-top:14px"><h2>Riwayat Tutup Kasir</h2><div style="overflow:auto"><table><thead><tr><th>Tanggal</th><th class="num">Penjualan</th><th class="num">Kas Seharusnya</th><th class="num">Kas Fisik</th><th class="num">Selisih</th><th>Catatan</th></tr></thead><tbody id="closingHistoryRows"><tr><td colspan="6" class="empty">Belum ada tutup kasir</td></tr></tbody></table></div></div>
 </section>
-<section id="pengaturan" class="view"><div class="heading"><div><h1>Pengaturan</h1><div class="sub">Konfigurasi toko dan pengguna</div></div></div><div class="panel"><div class="notice">Login pemilik/kasir, database online, backup, dan koneksi printer akan diaktifkan setelah backend disiapkan.</div><b>SeaMart POS Web</b><p class="sub">Versi pratinjau 0.1</p></div></section>
+<section id="pengaturan" class="view">
+<div class="heading"><div><h1>Pengaturan</h1><div class="sub">Konfigurasi toko dan pengguna</div></div></div>
+<div class="panel" style="margin-bottom:14px">
+<h2>Tambah Pengguna SeaMart</h2>
+<p class="sub">Admin dapat membuat akun kasir tanpa pendaftaran mandiri. Akun akan langsung aktif setelah berhasil dibuat.</p>
+<form id="createStaffForm">
+<div class="formgrid">
+<label>Nama lengkap<input id="staffName" type="text" maxlength="80" autocomplete="name" placeholder="Nama kasir" required></label>
+<label>Email login<input id="staffEmail" type="email" maxlength="254" autocomplete="off" placeholder="kasir@contoh.com" required></label>
+<label>Password sementara<input id="staffPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Minimal 8 karakter" required></label>
+<label>Hak akses<select id="staffRole" required><option value="cashier">Kasir</option><option value="owner">Admin</option></select></label>
+</div>
+<div id="staffCreateStatus" role="status" aria-live="polite" class="sub" style="margin-top:12px;min-height:20px"></div>
+<div class="actions"><button class="primary" id="createStaffBtn" type="submit">＋ Buat Akun Pengguna</button></div>
+</form>
+</div>
+<div class="panel"><h2>Petunjuk Keamanan</h2><ul class="sub" style="line-height:1.8;padding-left:20px"><li>Hanya akun Admin/Pemilik yang dapat membuat pengguna.</li><li>Password minimal 8 karakter dan tidak ditampilkan kembali setelah akun dibuat.</li><li>Pembuatan akun diproses di server Supabase; kunci rahasia tidak disimpan di browser.</li><li>Berikan password sementara kepada kasir melalui jalur pribadi dan minta diganti setelah login.</li></ul></div>
+</section>
 <div id="confirmModal" class="confirm-modal" hidden><div class="confirm-backdrop" data-close-confirm></div><div class="confirm-dialog"><h2>Konfirmasi Transaksi</h2><div class="sub">Periksa kembali pesanan sebelum pembayaran disimpan.</div><div id="confirmItems" class="confirm-items"></div><div class="confirm-summary"><div class="receipt-line"><span>Total belanja</span><b id="confirmTotal"></b></div><div class="receipt-line"><span>Metode pembayaran</span><b id="confirmMethod"></b></div><div class="receipt-line"><span>Uang diterima</span><b id="confirmPaid"></b></div><div class="receipt-line"><span>Kembalian</span><b id="confirmChange"></b></div></div><div class="confirm-actions"><button type="button" class="btn secondary" id="backConfirm">Kembali ke kasir</button><button type="button" class="primary" id="confirmPay">Konfirmasi & Simpan</button></div></div></div><div id="receiptModal" class="receipt-modal" hidden><div class="receipt-backdrop" data-close-receipt></div><div class="receipt-dialog"><div class="receipt-actions"><strong>Preview struk</strong><button type="button" class="btn secondary" id="closeReceipt">Tutup</button></div><div id="receiptPaper" class="receipt-paper"></div><div class="receipt-actions"><button type="button" class="btn secondary" id="closeReceipt2">Selesai</button><button type="button" class="primary" id="printReceipt">Cetak struk 58mm</button></div></div></div></main></div>
 <script>
 const $=id=>document.getElementById(id), rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
@@ -1285,4 +1302,28 @@ if(syncNowButton){
     }
   });
 }
-</script></body></html>
+</script>
+<script>
+/* Admin-only staff account creation UI */
+(function(){
+ const form=document.getElementById('createStaffForm');
+ if(!form)return;
+ form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  const status=document.getElementById('staffCreateStatus');
+  const button=document.getElementById('createStaffBtn');
+  const payload={name:document.getElementById('staffName').value.trim(),email:document.getElementById('staffEmail').value.trim(),password:document.getElementById('staffPassword').value,role:document.getElementById('staffRole').value};
+  if(payload.name.length<2){status.textContent='Nama lengkap minimal 2 karakter.';return;}
+  if(payload.password.length<8){status.textContent='Password minimal 8 karakter.';return;}
+  button.disabled=true;button.textContent='Membuat akun…';status.textContent='Memproses pembuatan akun dengan aman…';status.style.color='';
+  try{
+   if(typeof window.seamartCreateStaff!=='function')throw new Error('Fitur pembuatan akun belum siap. Periksa deployment Supabase Edge Function.');
+   const result=await window.seamartCreateStaff(payload);
+   status.style.color='#087a48';status.textContent='Berhasil! Akun '+result.email+' dibuat dengan hak akses '+(result.role==='owner'?'Admin':'Kasir')+'. Password tidak akan ditampilkan kembali.';
+   form.reset();
+  }catch(error){status.style.color='#b42318';status.textContent=error.message||'Gagal membuat akun. Periksa koneksi dan hak akses Admin.';}
+  finally{button.disabled=false;button.textContent='＋ Buat Akun Pengguna';}
+ });
+})();
+</script>
+</body></html>
