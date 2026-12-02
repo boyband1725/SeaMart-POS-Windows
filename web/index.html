@@ -931,7 +931,31 @@ body{background:#f3f6f8}
   }
 }
 
-.login-divider{display:flex;align-items:center;gap:12px;margin:14px 0 10px;color:#8a938e;font-size:13px;font-weight:700}.login-divider:before,.login-divider:after{content:"";height:1px;background:#dce4df;flex:1}.login-divider span{padding:0 4px}.login-card .google-login-btn{display:flex;align-items:center;justify-content:center;gap:13px;width:100%;min-height:48px;margin-top:0;padding:10px 14px;background:#fff;color:#26352d;border:1px solid #cbd8d0;border-radius:10px;font:700 15px inherit;cursor:pointer}.login-card .google-login-btn:hover{background:#f8fbf9;border-color:#9dbbab}.login-card .google-login-btn:disabled{opacity:.65;cursor:wait}.google-g{font-family:Arial,sans-serif;font-size:23px;font-weight:800;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);background-clip:text;-webkit-background-clip:text;color:transparent}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-client.js"></script></head>
+.login-divider{display:flex;align-items:center;gap:12px;margin:14px 0 10px;color:#8a938e;font-size:13px;font-weight:700}.login-divider:before,.login-divider:after{content:"";height:1px;background:#dce4df;flex:1}.login-divider span{padding:0 4px}.login-card .google-login-btn{display:flex;align-items:center;justify-content:center;gap:13px;width:100%;min-height:48px;margin-top:0;padding:10px 14px;background:#fff;color:#26352d;border:1px solid #cbd8d0;border-radius:10px;font:700 15px inherit;cursor:pointer}.login-card .google-login-btn:hover{background:#f8fbf9;border-color:#9dbbab}.login-card .google-login-btn:disabled{opacity:.65;cursor:wait}.google-g{font-family:Arial,sans-serif;font-size:23px;font-weight:800;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);background-clip:text;-webkit-background-clip:text;color:transparent}</style><script>
+/* Load the browser UMD build explicitly; retry through unpkg if jsDelivr is unavailable (common on embedded Android WebViews). */
+(function(){
+  function loadSupabase(url, fallback){
+    var script=document.createElement('script');
+    script.src=url;
+    script.async=false;
+    script.onerror=function(){
+      if(fallback){loadSupabase(fallback,null);return;}
+      console.error('SeaMart: Supabase JavaScript CDN tidak dapat dimuat dari kedua sumber.');
+      var status=document.getElementById('cloudStatus');
+      if(status)status.textContent='Library Supabase gagal dimuat. Periksa koneksi internet lalu muat ulang.';
+    };
+    script.onload=function(){
+      if(!window.supabase && fallback){loadSupabase(fallback,null);return;}
+      if(!window.supabase)console.error('SeaMart: global window.supabase tidak tersedia setelah library dimuat.');
+    };
+    document.head.appendChild(script);
+  }
+  loadSupabase(
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+    'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+  );
+})();
+</script><script src="./supabase-client.js"></script></head>
 <body>
 <div id="loginScreen" class="login-screen"><form class="login-card" id="loginForm"><div class="login-brand"><img class="logo" src="./seamart-logo.jpg" alt="Logo SeaMart"><div><h1>SeaMart POS</h1><div class="sub">Silakan masuk untuk melanjutkan</div></div></div><label>Email<input id="loginUsername" type="email" autocomplete="username" placeholder="Email akun SeaMart" required></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
 <div style="display:flex;justify-content:flex-end;margin-top:-5px"><button type="button" id="forgotPasswordBtn" style="width:auto;min-height:0;margin:0;padding:4px 0;background:transparent;color:#087a48;border:0;font-size:13px;font-weight:700;cursor:pointer">Lupa Password?</button></div><div id="forgotPasswordStatus" class="sub" role="status" style="margin-top:6px"></div><div class="login-error" id="loginError" role="alert"></div><button class="primary" type="submit">Masuk</button><div class="login-divider"><span>atau</span></div><button class="google-login-btn" id="googleLoginBtn" type="button"><span class="google-g" aria-hidden="true">G</span><span>Login dengan Google</span></button><div class="login-help">Masuk menggunakan akun Google yang sudah terdaftar pada toko SeaMart, atau gunakan email dan password.</div><div id="cloudStatus" class="sub" style="margin-top:10px">Belum terhubung</div></form></div>
