@@ -79,3 +79,16 @@ Pemeriksaan keamanan:
 - Akun dibuat melalui Supabase Auth Admin API dan langsung dihubungkan ke toko yang sama.
 - Jika penyimpanan ke `store_members` gagal, akun Auth yang baru dibuat akan dihapus sebagai rollback.
 - Email yang sudah terdaftar ditolak; password tidak dikembalikan ke browser setelah pembuatan akun.
+
+## 8. Deploy otomatis melalui GitHub Actions
+
+Agar fungsi pembuatan akun bisa aktif tanpa menjalankan perintah dari HP:
+
+1. Buka repository GitHub SeaMart POS → **Settings → Secrets and variables → Actions**.
+2. Pilih **New repository secret**.
+3. Isi nama secret: `SUPABASE_ACCESS_TOKEN`.
+4. Isi nilainya dengan Personal Access Token dari akun Supabase pemilik project. Jangan kirim token ini ke chat atau masukkan ke file web.
+5. Simpan secret, lalu buka tab **Actions** dan jalankan workflow **Deploy SeaMart Admin User Function** melalui **Run workflow**.
+6. Pastikan hasil workflow berstatus **Success**. Workflow ini hanya menerbitkan Edge Function `admin-create-user`; ia tidak mengubah tabel atau data barang.
+
+Setelah workflow sukses, login ulang sebagai akun yang memiliki role `owner`, buka **Pengaturan → Tambah Pengguna SeaMart**, lalu buat akun uji dengan email yang belum pernah terdaftar. Coba login menggunakan akun uji tersebut di perangkat/browser lain.
