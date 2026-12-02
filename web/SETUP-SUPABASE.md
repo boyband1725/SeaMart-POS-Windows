@@ -54,3 +54,28 @@ Kirim hanya dua nilai tersebut di chat ini agar saya bisa sambungkan antarmuka w
 6. Pastikan akun Google yang digunakan sudah memiliki keanggotaan toko pada tabel `public.store_members`. Login Google tidak otomatis memberi hak Admin/Kasir. Jika UID Google berbeda dari UID anggota lama, Admin harus mengaitkan UID yang benar ke toko dan role yang sesuai.
 
 Jangan pernah memasukkan Google Client Secret atau Supabase secret/service-role key ke file HTML/JavaScript publik.
+
+
+## 7. Aktifkan pembuatan akun kasir oleh Admin
+
+Fitur ini memakai Supabase Edge Function agar Service Role Key tidak pernah masuk ke HTML atau JavaScript publik.
+
+1. Pastikan Supabase CLI tersedia di komputer.
+2. Dari folder hasil clone repository SeaMart-POS-Windows, jalankan:
+
+```bash
+npx supabase login
+npx supabase link --project-ref kvavvulwrrxfqtihmfnu
+npx supabase functions deploy admin-create-user --project-ref kvavvulwrrxfqtihmfnu
+```
+
+3. Fungsi memakai environment secrets bawaan Supabase: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, dan `SUPABASE_SERVICE_ROLE_KEY`. Jangan menyalin Service Role Key ke file web.
+4. Setelah deployment selesai, buka SeaMart POS, login sebagai Admin/Pemilik, lalu buka **Pengaturan → Tambah Pengguna SeaMart**.
+5. Isi nama, email, password minimal 8 karakter, dan pilih hak akses **Kasir** atau **Admin**, kemudian tekan **Buat Akun Pengguna**.
+
+Pemeriksaan keamanan:
+- Fungsi memvalidasi JWT pengguna yang sedang login.
+- Hanya anggota dengan role `owner` yang dapat membuat pengguna.
+- Akun dibuat melalui Supabase Auth Admin API dan langsung dihubungkan ke toko yang sama.
+- Jika penyimpanan ke `store_members` gagal, akun Auth yang baru dibuat akan dihapus sebagai rollback.
+- Email yang sudah terdaftar ditolak; password tidak dikembalikan ke browser setelah pembuatan akun.
