@@ -1133,28 +1133,40 @@ function renderProductSales(){if(!$('reportProducts'))return;let rows=productSal
 function excelXmlCell(value,type){let t=type|| (typeof value==='number'?'Number':'String');return '<Cell><Data ss:Type="'+t+'">'+(t==='Number'?String(Number(value)||0):String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;'))+'</Data></Cell>'}
 $('exportProductSales').onclick=()=>{let rows=productSalesData(),sheet=[['Tanggal','Kode Barang','Barcode','Nama Barang','Kelompok','Qty Terjual','Harga Rata-rata','Total Omzet'],...rows.map(x=>[x.date,x.code,x.barcode,x.name,x.category,x.qty,x.qty?x.revenue/x.qty:0,x.revenue]),['','','','','TOTAL',rows.reduce((n,x)=>n+x.qty,0),'',rows.reduce((n,x)=>n+x.revenue,0)]],xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Rekap Penjualan"><Table>'+sheet.map(row=>'<Row>'+row.map(v=>excelXmlCell(v)).join('')+'</Row>').join('')+'</Table></Worksheet></Workbook>',blob=new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SeaMart_Rekap_Penjualan_Per_Tanggal.xls';a.click();URL.revokeObjectURL(a.href)};
 $('printProductSales').onclick=()=>{let rows=productSalesData(),from=$('productSalesFrom').value||'Semua',to=$('productSalesTo').value||'Sekarang',body=rows.map(x=>'<tr><td>'+esc(x.date||'-')+'</td><td>'+esc(x.code||'-')+'</td><td>'+esc(x.barcode||'-')+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.category)+'</td><td class="r">'+x.qty+'</td><td class="r">'+rupiah(x.qty?x.revenue/x.qty:0)+'</td><td class="r">'+rupiah(x.revenue)+'</td></tr>').join('');let w=window.open('','_blank','width=1100,height=750');if(!w)return alert('Izinkan pop-up untuk mencetak laporan PDF');w.document.write('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Rekap Penjualan per Barang</title><style>@page{size:A4 landscape;margin:12mm}body{font:11px Arial;color:#111}h2{text-align:center;margin:0 0 5px}p{text-align:center;margin:0 0 16px;color:#555}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:7px 6px}th{background:#eaf1ed}.r{text-align:right}.sum{margin-top:14px;text-align:right;font-weight:bold}</style></head><body><h2>SeaMart - Rekap Penjualan per Barang</h2><p>Periode: '+from+' s/d '+to+'</p><table><thead><tr><th>Tanggal</th><th>Kode Barang</th><th>Barcode</th><th>Nama Barang</th><th>Kelompok</th><th>Qty Terjual</th><th>Harga Rata-rata</th><th>Total Omzet</th></tr></thead><tbody>'+body+'</tbody></table><div class="sum">Total unit: '+rows.reduce((n,x)=>n+x.qty,0)+' &nbsp; | &nbsp; Total omzet: '+rupiah(rows.reduce((n,x)=>n+x.revenue,0))+'</div><script>window.onload=()=>window.print()<\/script><script>
-/* Admin-only staff account creation UI */
+</script>
+/* Admin-only staff account creation: bind on the actual SeaMart page */
 (function(){
  const form=document.getElementById('createStaffForm');
  if(!form)return;
  form.addEventListener('submit',async function(e){
   e.preventDefault();
+  e.stopPropagation();
   const status=document.getElementById('staffCreateStatus');
   const button=document.getElementById('createStaffBtn');
-  const payload={name:document.getElementById('staffName').value.trim(),email:document.getElementById('staffEmail').value.trim(),password:document.getElementById('staffPassword').value,role:document.getElementById('staffRole').value};
-  if(payload.name.length<2){status.textContent='Nama lengkap minimal 2 karakter.';return;}
-  if(payload.password.length<8){status.textContent='Password minimal 8 karakter.';return;}
+  const name=document.getElementById('staffName');
+  const email=document.getElementById('staffEmail');
+  const password=document.getElementById('staffPassword');
+  const role=document.getElementById('staffRole');
+  const payload={name:name.value.trim(),email:email.value.trim(),password:password.value,role:role.value};
+  if(payload.name.length<2){status.textContent='Nama lengkap minimal 2 karakter.';name.focus();return;}
+  if(!email.checkValidity()){status.textContent='Masukkan alamat email yang valid.';email.focus();return;}
+  if(payload.password.length<8){status.textContent='Password minimal 8 karakter.';password.focus();return;}
   button.disabled=true;button.textContent='Membuat akun…';status.textContent='Memproses pembuatan akun dengan aman…';status.style.color='';
   try{
    if(typeof window.seamartCreateStaff!=='function')throw new Error('Fitur pembuatan akun belum siap. Periksa deployment Supabase Edge Function.');
    const result=await window.seamartCreateStaff(payload);
-   status.style.color='#087a48';status.textContent='Berhasil! Akun '+result.email+' dibuat dengan hak akses '+(result.role==='owner'?'Admin':'Kasir')+'. Password tidak akan ditampilkan kembali.';
+   status.style.color='#087a48';
+   status.textContent='Berhasil! Akun '+(result.email||payload.email)+' dibuat dengan hak akses '+(result.role==='owner'?'Admin':'Kasir')+'.';
    form.reset();
-  }catch(error){status.style.color='#b42318';status.textContent=error.message||'Gagal membuat akun. Periksa koneksi dan hak akses Admin.';}
-  finally{button.disabled=false;button.textContent='＋ Buat Akun Pengguna';}
+  }catch(error){
+   status.style.color='#b42318';
+   status.textContent=error.message||'Gagal membuat akun. Periksa koneksi dan hak akses Admin.';
+  }finally{
+   button.disabled=false;button.textContent='＋ Buat Akun Pengguna';
+  }
  });
 })();
-</script>
+
 </body></html>');w.document.close()};
 
 function renderReport(){if(!$('reportRevenue'))return;renderStockReport();const active=sales.filter(t=>t.status!=='cancelled'),revenue=active.reduce((s,t)=>s+Number(t.total||0),0),units=active.reduce((s,t)=>s+t.items.reduce((n,p)=>n+Number(p.qty||0),0),0),cash=active.filter(t=>t.method==='Tunai').reduce((s,t)=>s+Number(t.total||0),0);$('reportRevenue').textContent=rupiah(revenue);$('reportCount').textContent=active.length.toLocaleString('id-ID');$('reportUnits').textContent=units.toLocaleString('id-ID');$('reportCash').textContent=rupiah(cash);renderProductSales();let admin=JSON.parse(sessionStorage.getItem('sm_demo_session')||'{}').role==='Admin';$('salesRows').innerHTML=sales.slice().reverse().map(t=>'<tr><td>'+esc(t.date)+'</td><td>'+esc(t.id)+'</td><td>'+esc(t.method)+'</td><td class="num">'+rupiah(t.total)+'</td><td>'+(t.status==='cancelled'?'<span style="color:#b42318;font-weight:700">DIBATALKAN</span>':(t.status==='corrected'?'<span style="color:#8a6100;font-weight:700">DIKOREKSI</span>':'Aktif'))+'</td><td>'+(admin?'<input type="checkbox" class="sale-select" data-sale-select="'+esc(t.id)+'" aria-label="Pilih transaksi '+esc(t.id)+'">':'—')+'</td><td>'+(admin?'Gunakan tombol di atas':'—')+'</td></tr>').join('')||'<tr><td colspan="7" class="empty">Belum ada transaksi</td></tr>';if($('cashInRows')){$('cashInTotal').textContent=rupiah(cashEntries.filter(x=>!x.cancelled).reduce((n,x)=>n+Number(x.amount||0),0));$('cashInRows').innerHTML=cashEntries.filter(x=>!x.cancelled).slice().reverse().map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.method)+'</td><td>'+esc(x.note||'Penjualan')+'</td><td class="num">'+rupiah(x.amount)+'</td></tr>').join('')||'<tr><td colspan="5" class="empty">Belum ada kas masuk</td></tr>'}}
