@@ -30,3 +30,5 @@ jobs:
             exit 1
           fi
           supabase functions deploy admin-create-user --project-ref kvavvulwrrxfqtihmfnu --yes
+
+# Deployment confirmation is automated for non-interactive GitHub Actions.
