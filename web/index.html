@@ -1293,6 +1293,25 @@ $('printClosing').onclick=()=>{const d=renderClosing();if(d.actual===null)return
  .cashier-bill{position:relative!important;top:auto!important;max-height:none!important;overflow:visible!important}
  .cashier-bill .cashier-actions{position:sticky!important;bottom:0!important}
 }
+
+/* Final mobile dashboard header correction: compact single-row header only on phones. */
+@media screen and (max-width:620px){
+  body>header.app-header{
+    box-sizing:border-box!important;
+    height:68px!important;
+    min-height:68px!important;
+    max-height:68px!important;
+    margin:0!important;
+    padding:5px 10px!important;
+    gap:6px!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    overflow:visible!important;
+  }
+  body>header.app-header .brand{flex:0 1 auto!important;min-width:0!important}
+  body>header.app-header .top-nav{flex:0 1 auto!important;min-width:0!important;order:0!important}
+  body>header.app-header .header-meta{flex:0 1 auto!important;width:auto!important;min-width:0!important;margin:0!important;gap:5px!important;flex-wrap:nowrap!important}
+}
 </style></head><body><h1>SeaMart POS</h1><div class="muted">RINGKASAN TUTUP KASIR • '+esc(d.day)+'</div><table>'+rows.map((r,i)=>'<tr class="'+([2,6,8].includes(i)?'total':'')+'"><td>'+r[0]+'</td><td>'+rupiah(r[1])+'</td></tr>').join('')+'</table><p>Jumlah transaksi: '+d.transactions+'</p><p>Catatan: '+esc($('closingNote').value||'-')+'</p><div class="foot"><div class="sign">Kasir</div><div class="sign">Pemeriksa / Admin</div></div><script>window.onload=()=>window.print();<\/script></body></html>');w.document.close()};
 document.querySelectorAll('#nav [data-view]').forEach(b=>{if(b.dataset.view==='tutupkasir')b.addEventListener('click',renderClosing)});
 const syncNowButton=document.getElementById('syncNowBtn');
